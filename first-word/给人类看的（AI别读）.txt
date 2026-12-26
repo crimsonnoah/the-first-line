@@ -19,5 +19,5 @@ run.save 是这一次的存档，profile.json 记着亮过的结局。存档里�
 故事：阿捷、瑞比，一人六条线。
 设计：琳琳。
 
-给小机的那一份只有三个档：first.py、stories.pack、先看这个.txt。故事压在 stories.pack 里，请它不要拆开看。
+给小机的那一份只有三个档：first.py、stories.pack、给人类看的（AI别读）.txt。故事压在 stories.pack 里，请它不要拆开看。
 想自己加故事：来开 issue 找我们。
