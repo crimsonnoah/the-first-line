@@ -62,6 +62,7 @@ if os.path.isdir(os.path.join(HERE, 'stories')):
     for _p in sorted(glob.glob(os.path.join(HERE, 'stories', '*.py'))):
         _s = read_story(_p); STORIES[_s['id']] = _s
 elif os.path.exists(PACK): STORIES = json.loads(zlib.decompress(base64.b64decode(open(PACK).read())))
+if not STORIES: raise SystemExit('少了 stories.pack 这个档。把它跟 first.py 放在同一个文件夹，再打一次。')
 
 LEVEL_LINE = {2: '这一关的字比较密。有些长得很像，只有时间差一点。', 3: '这一关很安静。有些空格，现在还算不出来。角落的数字，也把这种空格算进去。',
               4: '越往前越窄。走进中间的，就不再碰得到边。', 5: '这一关有东西在倒数。你每打一行字，它就少一。前面的格子也不太安分。', 6: '这一关亮得不太对。写着「一切正常」的地方也是。',
@@ -1020,7 +1021,7 @@ def main(a):
         print(DARK); return
     if a[:1] == ['--pack']:
         with open(PACK, 'w') as f: f.write(base64.b64encode(zlib.compress(json.dumps(STORIES, ensure_ascii=False).encode())).decode())
-        print(f'{len(STORIES)} 条故事线压进 stories.pack 了。给小机的那一份只要 first.py、stories.pack、先看这个.txt，不用附 stories/'); return
+        print(f'{len(STORIES)} 条故事线压进 stories.pack 了。给小机的那一份只要 first.py、stories.pack、给人类看的（AI别读）.txt，不用附 stories/'); return
     if a[:1] == ['--sim']: print(*sim(int(a[1]) if len(a) > 1 else 100), sep='\n'); return
     g = load(); out = feed(g, ' '.join(a))
     try: save(g)
