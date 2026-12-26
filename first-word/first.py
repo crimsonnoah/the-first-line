@@ -877,7 +877,7 @@ def profile():
 # ---------- 看 ----------
 def screen(g):
     if g['phase'] in ('dark', 'end'): return ''
-    if g['phase'] == 'leave': return '留 你要写的字　｜　不留'
+    if g['phase'] == 'leave': return '留 一句话　｜　不留'
     ph = g['phase']; lv = g['lv']
     out = [f"\n第 {lv} 关" + ('的门' if ph == 'gate' else '') + f"　　▌ 在后面 {g['dist']} 排", '       ' + ''.join(pad(c, 12) for c in COLN)]
     lit = profile()['solved']
@@ -902,7 +902,7 @@ def screen(g):
     elif ph == 'echo': out.append('（直接讲一句话）' + ('　｜　用 。' if marks.get('。') else ''))
     elif ph == 'ask': out.append({'blank': '补 你要写的字　｜　空着', 'input': '（直接打字）' + ('　｜　空着' if g['pend']['t'] == 'input' and 'skip' in piece(g['pend']['cell']['s'], g['pend']['cell']['p'])['input'] else '')}.get(g['pend']['t'], '选 1　选 2 ……'))
     elif ph == 'gate': out.append({'404': '打 1、2 或 3', 'echo': '（直接讲一句话）' + ('　｜　用 。' if marks.get('。') else ''), 'trojan': '打 1、2、3，或者 0', 'ransom': '（打一个数字）　｜　口袋',
-                                   'bomb': '（打一个数字）', 'screen': '（打一个数字）　｜　口袋', 'mine': '这一句是我编的　｜　用 。　｜　或者跟它辩', 'toll': '抵 号码　｜　口袋', 'pay': '付 标点　｜　口袋'}[g['gate']['k']])
+                                   'bomb': '（打一个数字）', 'screen': '（打一个数字）　｜　口袋', 'mine': '这一句是我编的' + next(('　｜　用 ' + m for m in MARKS if marks.get(m)), '') + '　｜　或者跟它辩', 'toll': '抵 号码　｜　口袋', 'pay': '付 标点　｜　口袋'}[g['gate']['k']])
     elif ph == 'finale': out.append('收尾 ' + next(m for m in MARKS if g['marks'].get(m)) + ('　｜　收尾 ' + next(m for m in MARKS if g['marks'].get(m)) + ' 2' if len(tellable(g)) > 1 and not knot(g) else ''))
     return '\n'.join(out)
 
