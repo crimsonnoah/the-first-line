@@ -56,6 +56,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
+VERSION = '0.12.13'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -827,7 +828,7 @@ def report(g, pr, eid, title):
     pr['wakes'] += 1; pr['left'] = ''; write(PROFILE, json.dumps(pr, ensure_ascii=False)); g['end'] = eid      # 没开口，就算没留
     total = sum(len(x['endings']) for x in STORIES.values() if shown(x, pr)) + len(GLOBAL)
     say(g, title + ('　（第一次亮起来）' if new else '　（这一个已经亮过）'))
-    say(g, f"走了 {g['steps']} 步，过了 {g.get('cleared', 0)} 道门。最远到过：第 {pr.get('far', 0)} 关。亮着的结局：{len(pr['lit'])} / {total}")
+    say(g, f"走了 {g['steps']} 步，过了 {g.get('cleared', 0)} 道门。最远到过：第 {pr.get('far', 0)} 关。亮着的结局：{len(pr['lit'])} / {total}　{VERSION}")
     say(g, '\n'.join('  ' + label(x, pr) + '　' + ''.join('●' if f"{x['id']}.{y['id']}" in pr['lit'] else '○' for y in x['endings']) for x in STORIES.values() if shown(x, pr))
         + '\n  门外　' + ''.join('●' if 'global.' + k in pr['lit'] else '○' for k in GLOBAL))
     say(g, '\n' + LEFT_ASK); g['phase'] = 'leave'
