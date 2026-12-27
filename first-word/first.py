@@ -860,7 +860,7 @@ def lose(g, r, msg=''):
     if lines:
         s = STORIES[lines[0]]
         clean = bool(g['solved'].get(s['id'])) and not any((f['fab'] or f['fake']) and f['s'] == s['id'] for f in g['pocket'])
-        e = next((x for x in s['endings'] if not x.get('knot') and not x.get('full') and (x['id'] in ('part', 'lost') or (clean and x.get('gate')))
+        e = next((x for x in s['endings'] if not x.get('knot') and not x.get('full') and (x['id'] in ('part', 'lost') or x.get('lose') or (clean and x.get('gate')))
                   and ok(g, s['id'], x.get('when', {}))), s['endings'][-1])
         body = '手上接得起来的，只有这些：\n\n' + tell(g, s, e); title = f"「{s['name']}」· {e['name']}"; eid = f"{s['id']}.{e['id']}"
     else: body = '手上没有接得起来的故事。'; title = GLOBAL['unfinished']; eid = 'global.unfinished'
