@@ -56,7 +56,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.12.13'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.12.14'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -457,8 +457,9 @@ def act(g, r, line):
 
 
 def frag(g, n):
-    if not n.isdigit() or not 1 <= int(n) <= len(g['pocket']): raise Bad('口袋里没有这一块。先看「口袋」，再用前面的号码')
-    return g['pocket'][int(n) - 1]         # 号码＝拿到的先后。口袋里怎么摆是另一回事
+    f = next((f for f in g['pocket'] if n.isdigit() and f.get('u') == int(n)), None)
+    if not f: raise Bad('口袋里没有这一块。先看「口袋」，再用前面的号码')
+    return f         # 号码＝拿到的时候给的那个，跟着这一块走：抵掉、丢掉别的，它的号不会挪
 
 
 def use(g, r, a):
@@ -923,7 +924,7 @@ def pocket(g):
     for h, i, f in order(g):
         tag = ('　（在草稿箱里）' if f.get('safe') else '　（括起来了）' if f['prot'] else '') + ('　（空着）' if f.get('hole') else '') + ('　（标点掉了）' if f.get('lost') else '') + ('　（锁住了）' if f.get('lock') else '')
         if prev is not None and h != prev: out.append('')
-        prev = h; out.append(f" {i + 1}　「{f['out']}」" + tag); out.append(indent('＊＊＊＊＊＊＊＊＊＊' if f.get('lock') else f['text']))
+        prev = h; out.append(f" {f['u']}　「{f['out']}」" + tag); out.append(indent('＊＊＊＊＊＊＊＊＊＊' if f.get('lock') else f['text']))
     return '\n'.join(out)
 
 
@@ -958,7 +959,10 @@ def save(g): write(SAVE, base64.b64encode(zlib.compress(json.dumps(g, ensure_asc
 
 def load():
     if not os.path.exists(SAVE): return new_run()
-    return json.loads(zlib.decompress(base64.b64decode(open(SAVE).read())))
+    g = json.loads(zlib.decompress(base64.b64decode(open(SAVE).read())))
+    for f in g.get('pocket', []):          # 老存档里没号的那几块，接着往下编，已经有号的不动
+        if 'u' not in f: g['uid'] = max([g.get('uid', 0)] + [x.get('u', 0) for x in g['pocket']]) + 1; f['u'] = g['uid']
+    return g
 
 
 DARK = '\n\n\n        ▌\n\n\n'
