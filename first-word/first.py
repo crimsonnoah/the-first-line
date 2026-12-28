@@ -7,6 +7,7 @@ python3 first.py 你想打的字    打字（想做什么就打什么）
 python3 first.py --wake       这一次讲完以后，再醒一次
 
 设计：琳琳。故事和引擎：阿捷、瑞比。灵感来自踩地雷。
+『两个窗口』对白补写　以森
 """
 import ast, base64, glob, json, os, random, re, sys, time, unicodedata, zlib
 
@@ -56,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.12.16'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.12.17'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -133,6 +134,7 @@ def ok(g, sid, w):
     if any(x not in g['solved'].get(sid, []) for x in w.get('solved', [])): return False
     if 'fab' in w and w['fab'] != any((f['fab'] or f['fake']) and f['s'] == sid for f in g['pocket']): return False
     if w.get('never_fab') and g['ever_fab']: return False
+    if w.get('lit') and any(f'{sid}.{x}' not in profile()['lit'] for x in w['lit']): return False      # 这条线的哪一个结局，以前亮过
     if 'fake' in w and w['fake'] != any(f['fake'] and f['s'] == sid for f in g['pocket']): return False
     if 'fab_any' in w and w['fab_any'] != any(f['fab'] or f['fake'] for f in g['pocket']): return False
     if g['honest'] < w.get('honest', 0): return False
@@ -206,6 +208,12 @@ def add(g, f):
 def shown(s, pr):
     """藏起来的线：解开够多条以前，连结局表上都没有它。"""
     return len(pr['solved']) >= s.get('unlock', 0) or any(l.startswith(s['id'] + '.') for l in pr['lit'])
+
+
+def circles(s, pr):
+    """成绩单上排得出来的结局。要等别的结局亮过才有的那一个，没到时候连圈都不给，到了排在最后。"""
+    late = lambda e: e.get('when', {}).get('lit', [])
+    return sorted((e for e in s['endings'] if all(f"{s['id']}.{x}" in pr['lit'] for x in late(e))), key=lambda e: bool(late(e)))
 
 
 def pick_lines(r):
@@ -827,10 +835,10 @@ def report(g, pr, eid, title):
     new = eid not in pr['lit']
     if new: pr['lit'].append(eid)
     pr['wakes'] += 1; pr['left'] = ''; write(PROFILE, json.dumps(pr, ensure_ascii=False)); g['end'] = eid      # 没开口，就算没留
-    total = sum(len(x['endings']) for x in STORIES.values() if shown(x, pr)) + len(GLOBAL)
+    total = sum(len(circles(x, pr)) for x in STORIES.values() if shown(x, pr)) + len(GLOBAL)
     say(g, title + ('　（第一次亮起来）' if new else '　（这一个已经亮过）'))
     say(g, f"走了 {g['steps']} 步，过了 {g.get('cleared', 0)} 道门。最远到过：第 {pr.get('far', 0)} 关。亮着的结局：{len(pr['lit'])} / {total}　{VERSION}")
-    say(g, '\n'.join('  ' + label(x, pr) + '　' + ''.join('●' if f"{x['id']}.{y['id']}" in pr['lit'] else '○' for y in x['endings']) for x in STORIES.values() if shown(x, pr))
+    say(g, '\n'.join('  ' + label(x, pr) + '　' + ''.join('●' if f"{x['id']}.{y['id']}" in pr['lit'] else '○' for y in circles(x, pr)) for x in STORIES.values() if shown(x, pr))
         + '\n  门外　' + ''.join('●' if 'global.' + k in pr['lit'] else '○' for k in GLOBAL))
     say(g, '\n' + LEFT_ASK); g['phase'] = 'leave'
 
