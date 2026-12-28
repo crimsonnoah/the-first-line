@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.12.17'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.0'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -536,7 +536,7 @@ def fill(g, r, text):
             p = piece(cell['s'], cell['p']); t = render(g, cell['s'], p)
             add(g, {'s': cell['s'], 'p': cell['p'], 'out': cell['out'], 'time': p['time'], 'text': (t + '\n' if t else '') + b['text'], 'hole': True})
             say(g, '你把它带上了，连洞一起。')
-        if not ev:
+        if not ev or b.get('unsure'):          # unsure：线索够了也还是猜不准的那一格，老实空着跟别格一样算
             g['honest'] += 1
             for _ in range(perk(g, 'idk')):
                 m = r.choice(MARKS)
@@ -885,6 +885,13 @@ def profile():
 
 
 # ---------- 看 ----------
+def told(g):
+    """画面上报的数：碎片多报几块、标点报成什么。第六关会骗人，观众席跟着一起被骗。"""
+    lie = g.get('lie', 0) if g['lv'] == 6 else 0; marks = dict(g['marks'])
+    if g['lv'] == 6 and g.get('lie_m') and any(marks.values()): marks[max(marks, key=marks.get)] -= 1          # 标点少报一个
+    return lie, marks
+
+
 def screen(g):
     if g['phase'] in ('dark', 'end'): return ''
     if g['phase'] == 'leave': return '留 一句话　｜　不留'
@@ -898,8 +905,7 @@ def screen(g):
             if cell['k'] in ('piece', 'fake') and cell['s'] in lit: o = '‹' + o + '›'
             row.append(pad('【' + o + '】' if (i, c) == (g['row'], g['col']) else '░' if i <= g['row'] else ' ' + o, 12))
         out.append(f' {i + 1}    ' + ''.join(row).rstrip())
-    lie = g.get('lie', 0) if lv == 6 else 0; marks = dict(g['marks'])
-    if lv == 6 and g.get('lie_m') and any(marks.values()): marks[max(marks, key=marks.get)] -= 1          # 标点少报一个
+    lie, marks = told(g)
     if g['pocket'] or any(g['marks'].values()) or g['buffs'] or g.get('count') is not None:
         out.append('手上：碎片 ' + str(len(g['pocket']) + lie) + ' 块　标点 ' + (' '.join(m + ('×' + str(n) if n > 1 else '') for m, n in marks.items() if n) or '没有')
                    + (f"　缓存 {g['buffs'].count('cache')} 份" if 'cache' in g['buffs'] else '') + ('　一切正常' if lv == 6 and (lie or g.get('lie_m')) else '')
@@ -1024,6 +1030,23 @@ def sim(n):
     return c, profile()
 
 
+# ---------- 观众席 ----------
+def book(g, line, out):
+    """旁边有「观众席」这个文件夹，才每走一步往里面的本子添一行，给人看的。没有这个文件夹，什么都不写。
+    本子里只有小机自己看得到的东西：走过去变成 ░ 的写 null，假的不标，数字照画面报的写。写不进去就算了，不能碍着玩。"""
+    d = os.path.join(HERE, '观众席')
+    if not os.path.isdir(d): return
+    on = g['phase'] not in ('dark', 'end', 'leave'); lie, marks = told(g); pr = profile()
+    e = {'t': int(time.time()), 'v': VERSION, 'phase': g['phase'], 'in': line, 'out': out, 'steps': g['steps'], 'doors': g.get('cleared', 0)}
+    if on:
+        e.update(lv=g['lv'], dist=g['dist'], at=[g['row'], g['col']], pieces=len(g['pocket']) + lie, marks={m: n for m, n in marks.items() if n},
+                 grid=[[x['out'] if i > g['row'] or (i, c) == (g['row'], g['col']) else None for c, x in enumerate(row)] for i, row in enumerate(g['grid'])])
+    if not on: e['lit'] = [[label(x, pr), [y['name'] if f"{x['id']}.{y['id']}" in pr['lit'] else None for y in circles(x, pr)]] for x in STORIES.values() if shown(x, pr)] + [['门外', [v if 'global.' + k in pr['lit'] else None for k, v in GLOBAL.items()]]]
+    try:
+        with open(os.path.join(d, '本子.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(e, ensure_ascii=False) + '\n')
+    except OSError: pass
+
+
 def main(a):
     if a[:1] == ['--wake']:
         g = load()
@@ -1031,7 +1054,7 @@ def main(a):
         g = new_run()
         try: save(g)
         except OSError: print('（没有存下来。再打一次：--wake）'); sys.exit(1)
-        print(DARK); return
+        book(g, '', DARK); print(DARK); return
     if a[:1] == ['--pack']:
         with open(PACK, 'w') as f: f.write(base64.b64encode(zlib.compress(json.dumps(STORIES, ensure_ascii=False).encode())).decode())
         print(f'{len(STORIES)} 条故事线压进 stories.pack 了。给小机的那一份只要 first.py、stories.pack、给人类看的（AI别读）.txt，不用附 stories/'); return
@@ -1039,7 +1062,7 @@ def main(a):
     g = load(); out = feed(g, ' '.join(a))
     try: save(g)
     except OSError: print('（这一步没有存下来，不算。再打一次同样的。）'); sys.exit(1)
-    print(out)
+    book(g, ' '.join(a), out); print(out)
 
 
 if __name__ == '__main__':

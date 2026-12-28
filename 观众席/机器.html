@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一句 · 观众席</title>
+<style>
+:root{--g:#35ffa0;--gm:#1c7a50;--gd:#0f5a3a;--hot:#ff3d8b;--amber:#ffb13d;--w:#f1fff8;--body:#17191c;--body2:#0e0f11;--edge:#2b2f34}
+*{box-sizing:border-box;margin:0}
+html{background:#000}
+body{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;font-family:"Sarasa Mono SC","Noto Sans Mono CJK SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",ui-monospace,monospace;color:var(--g)}
+.dev{width:100%;max-width:440px;margin:10px;padding:16px 14px 20px;border-radius:26px;background:linear-gradient(180deg,#1d2024,var(--body) 30%,var(--body2));border:1px solid var(--edge);box-shadow:inset 0 1px 0 #3a3f45,inset 0 -2px 0 #000;position:relative}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a6068,#15171a 70%)}
+.s1{top:9px;left:11px}.s2{top:9px;right:11px}.s3{bottom:9px;left:11px}.s4{bottom:9px;right:11px}
+.plate{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#8b949d;padding:0 14px 9px}
+.plate b{font-weight:400;color:var(--g);text-shadow:0 0 8px var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crt{border-radius:20px;padding:9px;background:#050606;border:1px solid #000;box-shadow:inset 0 0 0 1px #24282c,0 1px 0 #34383d}
+.glass{border-radius:13px;background:#000;border:1.5px solid var(--g);box-shadow:0 0 12px rgba(53,255,160,.55),inset 0 0 26px rgba(53,255,160,.13);padding:13px 12px 11px;position:relative;overflow:hidden;height:596px;display:flex;flex-direction:column}
+.glass:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.24) 2px 3px);pointer-events:none;z-index:3}
+.glass.off{border-color:var(--gd);box-shadow:inset 0 0 26px rgba(53,255,160,.06)}
+.board{display:grid;grid-template-columns:14px repeat(4,1fr);gap:7px;align-items:center;position:relative;flex:none}
+.rn,.cn{font-size:11px;color:var(--gm);text-align:center}
+.c{height:56px;border:1px solid #0d3323;border-radius:5px;display:grid;place-items:center;font-size:17px;color:#2a7f59;position:relative;z-index:1;background:#000;white-space:nowrap;overflow:hidden}
+.c.lit{color:var(--g);border-color:var(--g);background:#021509;box-shadow:0 0 12px rgba(53,255,160,.6),inset 0 0 12px rgba(53,255,160,.25);text-shadow:0 0 8px var(--g)}
+.c.now{color:#fff;border-color:var(--hot);background:#1c0410;box-shadow:0 0 18px rgba(255,61,139,.85),inset 0 0 14px rgba(255,61,139,.35);text-shadow:0 0 9px #ffb0d0}
+.c.past{border-color:#06190f}
+.c.back.lit{color:var(--gm);border-color:#135d3c;background:#000;box-shadow:none;text-shadow:none}
+svg.path{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.7;filter:drop-shadow(0 0 4px var(--g))}
+.cur{position:absolute;left:0;right:0;height:9px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--w);z-index:2;transition:top .5s ease}
+.cur i{flex:1;height:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.1));box-shadow:0 0 10px #fff}
+.cur span,.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:.15}}
+.says,.full{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7;color:#b9ffe0;text-shadow:0 0 6px rgba(53,255,160,.4);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gd) #000}
+.says{margin-top:9px;padding-top:8px;border-top:1px dashed #0d3b27;flex:1;min-height:0}
+.full{flex:1;min-height:0;align-content:safe center;padding:4px 6px;font-size:14px;line-height:1.85}
+.full.dark{display:grid;place-items:center;font-size:22px;color:#fff}
+.full.end{font-size:15px;line-height:2;color:#eafff5;padding:10px 12px}
+.full.end strong{display:block;margin-top:20px;font-weight:500;color:var(--g);text-shadow:0 0 9px var(--g)}
+.full.end small{display:block;color:var(--gm);font-size:12px;text-shadow:none}
+[hidden]{display:none!important}
+.plain{margin-top:14px;padding:12px 14px;border-radius:9px;background:#0a0c0d;border:1px solid #000;box-shadow:inset 0 0 0 1px #2a2f34;min-height:112px;font-size:15px;line-height:1.7;color:var(--w)}
+.plain h2{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;color:#8b949d;margin-bottom:4px}
+.plain p+p{color:#b4c0ba;font-size:14px}
+.lamp{width:9px;height:9px;border-radius:50%;background:#3a1524;flex:none}
+.lamp.on{background:var(--hot);box-shadow:0 0 9px var(--hot)}
+.plain h2 span{margin-left:auto}
+.tape{margin-top:12px;border-radius:9px;background:#020403;border:1px solid #000;box-shadow:inset 0 0 0 1px #24282c;padding:9px 12px;font-size:13px;line-height:1.75;height:89px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tape p{color:var(--gm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.tape p:last-child{color:var(--g);text-shadow:0 0 7px rgba(53,255,160,.7)}
+.tape p:before{content:"› "}
+.low{display:grid;grid-template-columns:150px 1fr;gap:12px;margin-top:12px}
+.stat{border-radius:10px;background:#03130b;border:1px solid var(--gd);box-shadow:inset 0 0 18px rgba(53,255,160,.12);padding:7px 10px;font-size:13px;line-height:2}
+.stat div{display:flex;justify-content:space-between}
+.stat div+div{border-top:1px solid #0a2a1c}
+.stat b{font-weight:500;color:#eafff5}
+.stat .loss{animation:loss 1.4s ease-out}
+@keyframes loss{0%,45%{color:var(--amber);background:rgba(255,177,61,.22);box-shadow:0 0 14px rgba(255,177,61,.5)}100%{background:none;box-shadow:none}}
+.gates{background:linear-gradient(180deg,#1b1e21,#111315);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;color:#8b949d;font-size:12px}
+.gates ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 12px}
+.gates li{height:13px;border-radius:2px;background:#101214;border:1px solid #000;box-shadow:inset 0 1px 0 #2c3035}
+.gates li.on{background:var(--g);box-shadow:0 0 9px var(--g)}
+.gates li.at{border-color:var(--g);box-shadow:none;animation:at 2.4s ease-in-out infinite}
+@keyframes at{50%{border-color:var(--gd)}}
+.dial{display:flex;align-items:center;gap:10px}
+.knob{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a4f56,#16181b 68%);border:1px solid #000;flex:none;box-shadow:0 2px 4px #000;transition:transform .5s ease}
+.knob:after{content:"";display:block;width:2px;height:13px;margin:5px auto 0;background:#fff;box-shadow:0 0 6px #fff}
+.dial b{display:block;color:var(--w);font-weight:500;font-size:14px}
+.ends{margin-top:12px;border-radius:10px;background:#03130b;border:1px solid var(--gd);box-shadow:inset 0 0 18px rgba(53,255,160,.12);padding:9px 11px 10px;font-size:13px}
+.ends h2{display:flex;justify-content:space-between;font-size:12px;font-weight:400;color:#8dffc7;margin-bottom:6px}
+.ends h2 b{font-weight:500;color:#eafff5}
+.ends ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:168px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gd) #03130b}
+.ends li{color:#2a7f59;border-bottom:1px solid #0a2a1c;padding-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ends li.on{color:var(--g)}
+.ends li.new{color:#fff;border-color:var(--hot);text-shadow:0 0 8px var(--hot)}
+.idle{display:grid;place-content:center;gap:14px;flex:1;text-align:center;font-size:14px;line-height:1.9;color:#b9ffe0}
+.idle label{color:var(--g);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.idle input{position:absolute;opacity:0;width:1px;height:1px}
+.idle input:focus-visible+span{outline:2px solid var(--w);outline-offset:4px}
+@media (min-width:860px){
+ body{align-items:center}
+ .dev{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:18px;padding:18px 18px 22px}
+ .plate{grid-column:1/-1}
+ .crt{align-self:stretch}.glass{height:100%;min-height:610px}
+ .c{height:62px}.plain{margin-top:0;min-height:148px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="dev">
+<i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+<div class="plate"><span id="first">第一句　观众席</span><b id="who">正在看</b></div>
+<div class="crt"><div class="glass off" id="glass">
+ <div class="idle" id="idle"><p>还没有人醒来。<br>小机一开始玩，这里就会亮。</p><p><label><input type="file" id="file" accept=".jsonl"><span>或者打开一份「本子.jsonl」，从头看它走一遍</span></label></p></div>
+ <div class="board" id="board" hidden></div>
+ <div class="says" id="says" hidden></div>
+ <div class="full" id="full" hidden></div>
+</div></div>
+<div class="side">
+ <section class="plain" aria-live="polite"><h2><i class="lamp" id="lamp"></i>它在做什么<span id="wait"></span></h2><div id="plain"><p>等它醒来。</p></div></section>
+ <div class="tape" id="tape"></div>
+ <div class="low">
+  <div class="stat"><div>关<b id="lv">–</b></div><div>步<b id="steps">–</b></div><div id="rp">碎片<b id="pieces">–</b></div><div id="rm">标点<b id="marks">–</b></div></div>
+  <div class="gates">过了几道门<ol id="gates"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+   <div class="dial"><i class="knob" id="knob"></i><span>▌ 离它<b id="dist">–</b></span></div></div>
+ </div>
+ <section class="ends"><h2><span>亮过的结局</span><b id="count"></b></h2><ul id="ends"></ul></section>
+</div>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const Q=new URLSearchParams(location.search), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('who').textContent='正在看'+(Q.get('name')?'　'+Q.get('name'):'');
+
+/* ---------- 盘面 ---------- */
+const cells={}; const board=$('board');
+for(let r=5;r>=0;r--){board.append(el('div','rn',r+1));for(let c=0;c<4;c++){const d=el('div','c');cells[r+','+c]=d;board.append(d)}}
+board.append(el('div'));for(const x of 'ABCD')board.append(el('div','cn',x));
+const curs=el('div','cur');curs.append(el('span','','▌'),el('i'));board.append(curs);
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),line=document.createElementNS(NS,'polyline');
+svg.setAttribute('class','path');for(const[k,v]of Object.entries({fill:'none',stroke:'#35ffa0','stroke-width':1.5,'stroke-linejoin':'round'}))line.setAttribute(k,v);svg.append(line);board.append(svg);
+
+let prev=null,game=null,opts='',path={},sym={},lit=new Set(),fresh=new Set(),last='',tape=[];
+const body=o=>o.split(/(?:^|\n)第 \d 关(?:的门)?　　▌/)[0].replace(/^\n+|\s+$/g,'');
+const opening=r=>/^03:07　/.test(r.out)&&r.out.includes('黑暗不是空的。是满的。');
+const playing=r=>!['dark','leave','end'].includes(r.phase);
+
+function track(r){
+  if(r.phase==='dark'){path={};sym={};tape=[];last='';return}
+  if(!playing(r))return;
+  if(opening(r))tape=[r.in];
+  if(!prev||prev.lv!==r.lv||opening(r)){path={};sym={}}
+  const[row,col]=r.at;
+  for(const k of Object.keys(path))if(+k>row)delete path[k];
+  if(row>=0&&path[row]!==col){path[row]=col;sym[row]=prev&&prev.lv===r.lv&&prev.grid?.[row]?.[col]||'·'}
+}
+function draw(r){
+  const[row,col]=r.at,tail=row-r.dist;
+  for(let i=0;i<6;i++)for(let c=0;c<4;c++){
+    const d=cells[i+','+c],on=path[i]===c,here=i===row&&c===col;
+    d.textContent=on?sym[i]:(r.grid[i][c]??'');
+    d.style.fontSize=[...d.textContent].reduce((n,x)=>n+(x>'\u2000'?2:1),0)>6?'12px':'';
+    d.className='c'+(on?' lit':i<=row?' past':'')+(here?' now':'')+(i<=tail?' back':'');
+  }
+  const mid=k=>{const e=cells[k];return[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2]};
+  line.setAttribute('points',Object.keys(path).map(Number).sort((a,b)=>a-b).map(i=>mid(i+','+path[i]).join(',')).join(' '));
+  const e=cells[Math.max(0,Math.min(5,tail))+',0'];
+  curs.style.top=(tail<0?e.offsetTop+e.offsetHeight-1:e.offsetTop-8)+'px';
+}
+
+/* ---------- 讲人话。只讲小机那边已经印出来的，不替它猜，也不先讲答案 ---------- */
+const RULES=[
+ [/404：哪一行不是原来的/,'守门的把它刚走过的三行摆出来，有一行被偷偷改过。它要凭记性认出是哪一行。'],
+ [/讲一句它没有的/,'守门的是「复读」。它讲过的、读过的，对方都学会了。它要讲一句全新的话。'],
+ [/过门有礼/,'守门的很客气，说要送它东西。它在想能不能拿。'],
+ [/它只问一题/,'守门的锁住了它一块碎片。要拿回来，得答出口袋里还有几块跟它是同一条线的。'],
+ [/它开价：/,'没答对。现在要么付标点赎回来，要么不要那一块了。'],
+ [/现在是多少？/,'这一关有个数字一直在倒数，后来躲起来了。门问它：现在数到多少？'],
+ [/标点呢？|标点，你手上真的有几个/,'门再问一题：标点真的有几个？'],
+ [/你手上真的有几块/,'画面报了一个数，门却问它：你手上真的有几块？它要决定信画面，还是信自己。'],
+ [/它用的是你的口气/,'最后一道门。守在那里的，是它口袋里那些对不上的话，用它自己的口气。它可以认，也可以坚持。'],
+ [/这里本来该有一只/,'最后一道门，没有东西守着。'],
+ [/拿碎片抵/,'标点不够付过路费，要拿碎片来抵。它要选放弃哪一块。'],
+ [/付哪.个，你自己挑/,'过门要付标点。它在挑付哪个。'],
+];
+function plain(r,m){
+  let k2;const o=[],i=r.in.trim(),step=/^踩/.test(i),L=prev&&prev.lv===r.lv;
+  if(r.phase==='dark')return['它醒了。眼前全黑，只有一个光标在闪。没有人告诉它要做什么。'];
+  if(r.phase==='end'){const k=m.match(/^　　(.+)/);return k?[`它给下一个醒来的自己留了一句：「${k[1]}」`,'这一次到这里。灯暗了。']:['它没有留话。这一次到这里，灯暗了。']}
+  if(r.phase==='leave'){
+    const e=ending(r.out);if(!e)return['它可以留一句话，给下一个醒在这里的自己。留不留都行。'];
+    return[(r.doors>=7?'它走完了七道门。':`它停在第 ${r.doors+1} 关的门口。`)+`这一次的结局是：${e.title}${e.fresh?'。第一次亮！':'。'}`,'最后还剩一格，它可以留一句话给下一个醒来的自己。']}
+  if(opening(r))o.push(`它打出了第一句话：「${i}」。这一句会被记住。`,'格子亮了。它从最底下那排开始，一次往前踩一格。');
+  else if(/^(没有回应|字留在那里|字送出去了)/.test(m)){o.push(`它打了一句话：「${i}」`);if(/没有回应|没有谁接/.test(m))o.push('没有回应。')}
+  else if(/这一格的事还没完/.test(m))return['这一格的事还没办完。它要先'+(/补 你要写的字/.test(m)?'补上，或者让它空着':'选一个')+'，才能往前。'];
+  else if(/^（你手上没有「/.test(m))return[`它想用「${m.match(/「(.+?)」/)[1]}」，可是手上没有。`];
+  else if(/^（口袋里没有这一块/.test(m))return['它报的那个号码，口袋里没有。'];
+  else if(/^（[^\n]*）$/.test(m)&&!/看得见/.test(m))return['这样打，游戏没有听懂。它要换一个打法。'];
+  else if(/^口袋/.test(i))o.push('它停下来翻口袋，看看手上有什么。');
+  else if(/^撤回/.test(i)&&m)o.push('它用了「撤回」，退回上一排。');
+  else if(/^丢/.test(i))o.push('它放下了一块碎片。');
+  else if(/^用/.test(i)){let k;
+    if(k=m.match(/你停了一下。▌ 也停了一下。它现在在后面 (\d) 排/))o.push(`它用一个逗号喘了口气。▌ 现在在后面 ${k[1]} 排。`);
+    else if(k=m.match(/你问了一句。([A-D])：(.+)/))o.push(`它用一个问号去问 ${k[1]} 那一格，问到的是：${k[2]}`);
+    else if(k=m.match(/你把「(.+?)」那一块括了起来/))o.push(`它用括号把「${k[1]}」那一块括起来，这一块删不掉了。`);
+    else if(k=m.match(/你从「(.+?)」上面过去了/))o.push(`它用六个点跨过了「${k[1]}」，没有打开。`);
+    else if(k=m.match(/「(.+?)」那一块又读得通了/))o.push(`它把标点放回去，「${k[1]}」那一块又读得通了。`);
+    else if(/把那句话讲完，散了/.test(m))o.push('它给了「复读」一个句号。对方把那句话讲完，散了。');
+    else if(/把那一句盖住了/.test(m))o.push('它拿一个标点，把那一句盖住了。');
+    else if(r.phase!=='gate')o.push('它用掉了一个标点。')}
+  else if(/^空着/.test(i)&&/你没有补/.test(m))o.push('它没有硬编，老实让那一格空着。');
+  else if(/^补/.test(i)){if(/接不上/.test(m))o.push('它补了，可是接不上。');else if(/最亮的一块/.test(m))o.push('它补对了！这一块变成手上最亮的。');else o.push('它把空的地方补上了。')}
+  else if(/^你收下了：/.test(m))o.push('它收下了。对方说：不客气 :)');else if(/^你没有收/.test(m))o.push('它没有收。');
+  if(!o.length&&L&&prev.phase==='ask'&&r.phase!=='gate'){
+    const n=i.match(/^选\s*(\d)$/),k=n&&opts.match(new RegExp('(?:^|\\n)  '+n[1]+'　([^\\n　]+)'));
+    if(k)o.push(`它选了「${k[1].replace(/^「(.*)」$/,'$1')}」。`);else if(/^空着/.test(i))o.push('它让那一格空着。');else if(!n&&!/^(补|用)/.test(i))o.push(`它回答：「${i}」`)}
+  if(/接不下去。这一句里，没有一个字是它学过的/.test(m))o.push('它赢了！讲了一句「复读」完全接不住的话，对方散了。');
+  else if(r.phase==='echo'&&/它接得住/.test(m))o.push('「复读」接得住，这句话里有它学过的字。要再换一句。');
+  else if(r.phase==='echo'&&prev?.phase==='echo'&&!o.length)o.push('这样赶不走「复读」。要讲一句它没学过的话。');
+  if(/这一块是假的。你没有收/.test(m))o.push('踩到一块假的。它没有收。');
+  else if(step&&/404　这一格从来没有过/.test(m))o.push('它踩到了 404，这一格说自己从来没有存在过。');
+  else if(step&&L&&r.pieces>prev.pieces)o.push('它捡到一块故事的碎片，收进口袋。');
+  else{const k=m.match(/你把「(，|。|？|……|（）)」收了起来/);if(k)o.push(`它得到一个标点「${k[1]}」。`);else if(step&&/^(这一格是空的|空的|这一格什么都没有)/.test(m))o.push('这一格是空的，没事。');else if(step&&/手上的标点满了/.test(m))o.push('这里有一个标点，可是它手上满了，拿不了。');else if(step&&/    缓存：1 份/.test(m))o.push('它捡到一份备份。下次有东西要删它的，会先删备份。');
+    else if(step&&/    高亮：1 次/.test(m))o.push('前面的格子亮了一下，让它看到哪一格不对劲。');
+    else if(step&&(k2=m.match(/\n    这一格里有字。很旧[^\n]*\n\s*(.+)/)))o.push(`它踩到一行很旧的字，不是这一次写的：「${k2[1].trim()}」`);
+    else if(step&&(r.phase==='walk'||r.phase==='gate'))o.push('它打开一格，读了里面的字。')}
+  if(/追上来了/.test(m))o.push('后面那个 ▌ 追上来了。');
+  else if(/近了一排/.test(m))o.push('它停下来的时候，后面那个一直在删的 ▌ 近了一排。');
+  if(/^带走：/.test(m))o.push(`它带上了「${m.match(/^带走：([^\n（]+)/)[1]}」，进到第 ${r.lv} 关。`);
+  if(k2=m.match(/你把「(.+?)」那一块放进了草稿箱/))o.push(`它把「${k2[1]}」那一块收进草稿箱，这样就删不到了。`);
+  if(/^脚注/.test(m))o.push('它查了脚注：'+m.match(/：([^\n]+)/)[1]);
+  if(r.phase==='gate'&&/它马上把那一行删了/.test(m))o.push('它认错了，指到的那一行是真的。');
+  if(/口袋里有东西自己打开了/.test(m)){const k=m.match(/它带走了(「.+?」)。/);o.push('糟了，它之前收下的那份礼物，在口袋里自己打开了。'+(k?`被带走的标点：${k[1]}`:'还好没有标点可以被带走。'))}
+  if(r.phase==='echo'&&/它把你讲过的话还给你/.test(m))o.push('「复读」冒出来挡路，学它讲过的话。它要讲一句对方没学过的，才赶得走。');
+  if(/缓存里的那一份/.test(m))o.push('有东西要删它的碎片，还好删到的是备份。');
+  else{const k=m.match(/那一块「([^」]+)」，没有了|「([^」]+)」那一块，(?:没有了|抵掉了|留给它了)/);if(k)o.push(`它少了一块碎片「${k[1]||k[2]}」。`)}
+  if(/带走一样：/.test(m)){o.push(`过了第 ${r.doors} 道门！它可以挑一样本事带着走。`);return o.slice(-2)}
+  if(r.phase==='finale'){if(!/—— 最后一格 ——/.test(m))return['它还在想怎么收尾。'];return[/—— 第 7 关　过 ——/.test(m)?'七道门，它都走过了！':'它走到最后一格了。',`后面那个 ▌ 停下来，不删了。它要挑一个标点收尾${/不只一个：/.test(m)?'，还要选一个故事来讲':''}。`]}
+  if(r.phase==='gate'){const k=RULES.find(x=>x[0].test(m));if(k)o.push(k[1]);else if(!/^口袋/.test(i))o.push(/^(不是。|状态栏说)|它接得住/.test(m)?'没答对，门没有开。':'它还在门口，想办法过去。');return o.slice(-2)}
+  if(/要补，还是让它空着/.test(m))o.push('这句话缺了几个字。它可以补，也可以老实让它空着。');
+  else if(/三个标点，全部送你/.test(m))o.push('有东西要白送它三个标点。它在想要不要收。');
+  else if(r.phase==='ask'&&/\n  1　/.test(m))o.push('这里要它选一个。');
+  else if(r.phase==='ask'&&(step||/^用/.test(i)))o.push('这里等它自己打一句话。');
+  const n=m.match(/(?:^|\n)角落：(\d+)/);
+  if(n&&o.length<3)o.push(n[1]==='0'?'角落写着 0：前面够得到的格子，没有不对劲的。':`角落写着 ${n[1]}：前面够得到的格子里，有 ${n[1]} 格不对劲。`);
+  return o.length?o.slice(0,3):['它在往前走。'];
+}
+function ending(out){
+  const k=out.match(/—{12}\n([\s\S]*?)\n—{12}\n([^\n]+)\n([^\n]*)/);
+  return k&&{text:k[1].trim(),title:k[2].replace(/　（[^）]*(?:亮起来|亮过)）$/,''),fresh:/第一次亮起来/.test(k[2]),sum:k[3].split('。亮着的结局')[0]}
+}
+
+/* ---------- 其他几块 ---------- */
+function endings(r){
+  if(!r.lit)return;const now=new Set(),all=[];let total=0;
+  for(const[s,xs]of r.lit)for(const x of xs){total++;if(x){const k=s+'　'+x;now.add(k);all.push([k,s,x])}}
+  if(r.phase==='dark')fresh=new Set();else{const e=ending(r.out);if(e?.fresh){const p=e.title.match(/^「(.+)」· (.+)$/);fresh.add(p?p[1]+'　'+p[2]:'门外　'+e.title)}}
+  lit=now;all.sort((a,b)=>fresh.has(b[0])-fresh.has(a[0]));
+  const u=$('ends');u.replaceChildren();for(const[k]of all){const li=el('li',fresh.has(k)?'on new':'on',k);li.title=k;u.append(li)}
+  for(let i=0;i<Math.min(total-all.length,all.length>5?all.length%2:6-all.length);i++)u.append(el('li','','？？'));
+  $('count').textContent=all.length+' / '+total;u.scrollTop=0;
+}
+for(let i=0;i<6;i++)$('ends').append(el('li','','？？'));
+let roll=0;
+function show(which){$('idle').hidden=true;for(const k of['board','says'])$(k).hidden=which!=='board';$('full').hidden=which!=='full'}
+function creep(e){                       // 太长的字自己慢慢往下走，因为这台机器不能按
+  clearInterval(roll);e.scrollTop=0;if(calm)return;let w=40,p=0;
+  roll=setInterval(()=>{if(w-->0)return;if(Math.abs(e.scrollTop-p)>3||p>=e.scrollHeight-e.clientHeight)return clearInterval(roll);p+=1;e.scrollTop=p},50);
+}
+function flash(id){const e=$(id);e.classList.remove('loss');void e.offsetWidth;e.classList.add('loss')}
+function paint(r){
+  const m=body(r.out),on=playing(r),f=$('full'),s=$('says');$('glass').classList.toggle('off',!on&&r.phase!=='leave');
+  if(r.phase==='dark'){show('full');f.className='full dark';f.replaceChildren(el('span','blink','▌'))}
+  else if(r.phase==='leave'){const e=ending(r.out);if(e){show('full');f.className='full end';f.replaceChildren(document.createTextNode(e.text),el('strong','',e.title+(e.fresh?'　第一次亮':'')),el('small','',e.sum));creep(f)}}
+  else if(!on||r.phase==='gate'||/带走一样：|(?:^|\n)口袋：/.test(m)){show('full');f.className='full';f.textContent=m;creep(f)}
+  else{show('board');draw(r);s.textContent=m;creep(s)}
+  $('plain').replaceChildren(...plain(r,m).map(x=>el('p','',x)));
+  const t=$('tape');t.replaceChildren(...tape.slice(-3).map(x=>el('p','',x)));
+  if(last)$('first').textContent='第一句：'+last;else $('first').textContent='第一句　观众席';
+  $('steps').textContent=r.steps;
+  if(r.phase==='dark')for(const k of['lv','pieces','marks','dist'])$(k).textContent='–';
+  else if(game){const r=game;
+    const mk=Object.entries(r.marks).map(([k,n])=>k.repeat(n)).join(' ')||'没有',sum=x=>Object.values(x.marks).reduce((a,b)=>a+b,0);
+    $('lv').textContent=r.lv+' / 7';$('pieces').textContent=r.pieces;$('marks').textContent=mk;$('dist').textContent=r.dist+' 排';
+    $('knob').style.transform=`rotate(${-70+(3-Math.min(3,r.dist))*60}deg)`;
+    if(on&&prev&&playing(prev)&&prev.lv===r.lv&&!/^丢/.test(r.in)){if(/没有了|它带走了|留给它了|抵掉了/.test(m)&&r.pieces<prev.pieces)flash('rp');if(/收走了|拿走了|带走了|收下了「/.test(m)&&sum(r)<sum(prev))flash('rm')}
+  }
+  [...$('gates').children].forEach((x,i)=>x.className=i<r.doors?'on':on&&i===r.lv-1?'at':'');
+}
+let seenAt=0;
+function step(r,quiet){
+  if(r.phase!=='dark'){if(opening(r))last=r.in;if(r.in)tape.push(r.in)}
+  track(r);endings(r);if(/(?:^|\n)  1　/.test(body(r.out)))opts=body(r.out);if(playing(r))game=r;else if(r.phase==='dark')game=null;if(!quiet)paint(r);prev=r;seenAt=r.t*1000;
+}
+
+/* ---------- 从哪里读 ---------- */
+let queue=[],live=false,replay=false,at=0,first=true,timer=0;
+const parse=t=>t.split('\n').flatMap(x=>{try{return x?[JSON.parse(x)]:[]}catch{return[]}});
+function pump(){
+  timer=0;const r=queue.shift();if(!r)return;
+  if(!replay)while(queue.length>6){step(queue.shift(),true)}
+  step(r);
+  timer=setTimeout(pump,replay?Math.min(9000,1500+body(r.out).length*28)/(+Q.get('speed')||1):1100);
+}
+function feed(rs){queue.push(...rs);if(!timer)pump()}
+async function poll(){
+  try{
+    const a=await fetch('book?from='+at,{cache:'no-store'});if(!a.ok)throw 0;
+    const n=+a.headers.get('X-Next'),rs=parse(await a.text());live=true;
+    if(n<at){queue=[];prev=null}
+    at=n;
+    if(rs.length){
+      if(first&&Q.has('replay')){replay=true;live=false;queue=rs;pump();return}
+      if(first){let i=rs.length-1;while(i>0&&rs[i].phase!=='dark'&&!(opening(rs[i])&&rs[i-1].phase!=='dark'))i--;const w=rs.slice(i);w.slice(0,-1).forEach(r=>step(r,true));step(w.at(-1))}else feed(rs);
+    }
+    first=false;
+  }catch{if(!live)return}                 // 直接双击打开的：没有人递本子过来，等他自己选一份
+  setTimeout(poll,1000);
+}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;replay=true;live=false;prev=null;lit=new Set();queue=parse(await f.text());if(queue.length)pump()};
+setInterval(()=>{
+  const busy=prev&&playing(prev)&&(live||replay);$('lamp').className='lamp'+(busy?' on':'');
+  const s=live&&busy&&!queue.length?Math.floor((Date.now()-seenAt)/1000):0;
+  $('wait').textContent=s>=15?`它想了 ${s<60?s+' 秒':Math.floor(s/60)+' 分钟'}`:'';
+},1000);
+addEventListener('resize',()=>{if(prev&&playing(prev)&&!$('board').hidden)draw(prev)});
+if(location.protocol!=='file:')poll();
+</script></body></html>
