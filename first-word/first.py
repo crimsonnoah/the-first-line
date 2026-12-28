@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.0'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.1'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -519,7 +519,7 @@ def choose(g, r, n):
     if p['t'] == 'choice' and opts[int(n) - 1].get('cost'): spend(g, opts[int(n) - 1]['cost'])
     g['pend'] = None; g['phase'] = 'walk'
     if p['t'] == 'choice':
-        o = opts[int(n) - 1]; g['flags'].setdefault(cell['s'], {})[piece(cell['s'], cell['p'])['choice']['key']] = o['value']; say(g, o['say'])
+        o = opts[int(n) - 1]; g['flags'].setdefault(cell['s'], {})[piece(cell['s'], cell['p'])['choice']['key']] = o['value']; say(g, fmt(g, cell['s'], o['say']))
     elif n == '1':
         got = [m for m in r.choices(MARKS, k=3) if gain(g, m)]
         g['trojan'] = g['lv'] + 2; say(g, ('你收下了：' + ' '.join(got) if got else '你手上放不下了。它还是算你收了。') + '\n它说：不客气 :)')
