@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.1'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.2'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -625,7 +625,7 @@ def gate_open(g, r):
         say(g, f"你手上最亮的那一块「{tgt['out']}」，变成这样了：\n    ＊＊＊＊＊＊＊＊＊＊\n它不要你背。它只问一题：\n跟这一块同一条线的，你口袋里还有几块是真的？\n答对，原样还你。答错，就要拿标点来换。")
     elif k == 'bomb':
         if not g.get('count'): return lose(g, r, '你身上那个数字，已经是 0 了。\n它没有炸。它只是把门关了。')
-        say(g, '你身上那个数字，从这一关一开始就在少。它躲起来以后，你有没有接着数？\n现在是多少？')
+        say(g, '你身上那个数字，从这一关一开始就在少。它躲起来以后，你有没有接着数？\n它在门口站住了。现在是多少？')
     elif k == 'screen':
         say(g, f"状态栏写着：一切正常。碎片 {len(g['pocket']) + g.get('lie', 0)} 块。\n门上只有一个问题：\n你手上真的有几块？")
     elif k == 'mine':
