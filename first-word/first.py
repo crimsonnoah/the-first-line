@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.4'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.5'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -421,6 +421,12 @@ def act(g, r, line):
             if not a[1].isdigit() or not 1 <= int(a[1]) <= len(lines): raise Bad('没有这一个故事')
             g['tell'] = lines[int(a[1]) - 1]
         spend(g, m); finish(g, m); return
+    if ph == 'ask' and g['pend']['t'] == 'choice' and (line in ('，', ',') or (c in ('用', '选') and rest in ('，', ','))):      # 没亮出来的逗号，自己想到也算
+        p = g['pend']; pc = piece(p['cell']['s'], p['cell']['p']); o = [i for i, x in enumerate(pc['choice']['options']) if x.get('cost') == '，']
+        if o:
+            if not g['marks'].get('，'): raise Bad('你手上没有「，」')
+            if o[0] not in p['opts']: p['opts'].append(o[0])
+            return choose(g, r, str(p['opts'].index(o[0]) + 1))
     if c == '用': return use(g, r, w[1:])
     if ph == 'gate': return gate_act(g, r, line)
     if ph == 'echo': return echo(g, r, line)
