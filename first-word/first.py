@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.6'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.7'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -151,7 +151,7 @@ def evidence(g, cell):
     if cell['k'] == 'trap': return False
     b = piece(cell['s'], cell['p'])['blank']
     h = has(g, cell['s'])
-    return all(x in h for x in b.get('needs', [])) and (not b.get('needs_any') or any(x in h for x in b['needs_any']))
+    return (all(x in h for x in b.get('needs', [])) or ('needs_alt' in b and all(x in h for x in b['needs_alt']))) and (not b.get('needs_any') or any(x in h for x in b['needs_any']))
 
 
 def bad(g, cell):
