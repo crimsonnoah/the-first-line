@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.8'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.9'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -687,7 +687,7 @@ def gate_act(g, r, line):
         if not m: raise Bad('打：抵 号码')
         f = frag(g, m.group(1)); g['pocket'].remove(f); G['owe'] -= 1; say(g, f"「{f['out']}」那一块，抵掉了。")
         if not G['owe']: return gate_done(g, r)
-        if not g['pocket']: return lose(g, r, f"还差 {G['owe']} 个。你口袋里没有东西可以抵了。")
+        if not g['pocket']: return lose(g, r, f"还差 {G['owe']} 个。你口袋里没有东西可以抵了。", paid=True)
         say(g, f"还差 {G['owe']} 个。")
     elif k == '404':
         if not pick.isdigit() or not 1 <= int(pick) <= 3: raise Bad('哪一行？打 1、2 或 3')
@@ -777,7 +777,7 @@ def gate_clear(g, r, msg='', free=False):
         lost = steal(g, r, need); owe = need - len(lost)
         say(g, f'过这道门要 {need} 个标点。' + (f"它收走了「{'」「'.join(lost)}」。" if lost else '你手上一个都没有。'))
         if owe:
-            if not g['pocket']: return lose(g, r, f'还差 {owe} 个。你口袋里也没有东西可以抵。')
+            if not g['pocket']: return lose(g, r, f'还差 {owe} 个。你口袋里也没有东西可以抵。', paid=True)
             g['gate'] = {'k': 'toll', 'owe': owe, 'miss': 0}; g['phase'] = 'gate'
             say(g, f'还差 {owe} 个。拿碎片抵，一块抵一个：打「抵 号码」（打「口袋」可以看号码）。'); return
     gate_done(g, r)
@@ -880,7 +880,7 @@ def finish(g, m):
     report(g, pr, f"{sid}.{e['id']}", f"「{s['name']}」· {e['name']}" if s else e['name'])
 
 
-def lose(g, r, msg=''):
+def lose(g, r, msg='', paid=False):
     """门没有过：这一次停在这里。手上接得起来的，只给缺一角的那一类结局。
     空格接上过、这条线里又没混进编的：照顺序给标了 gate 的那几个（它们不会讲「你不知道」）。完整的结局，停在门口拿不到。"""
     lv = g['lv']; pr = profile(); lines = tellable(g); k = GATE[lv]; g['gate'] = None
@@ -892,7 +892,7 @@ def lose(g, r, msg=''):
                   and ok(g, s['id'], x.get('when', {}))), s['endings'][-1])
         body = '手上接得起来的，只有这些：\n\n' + tell(g, s, e); title = f"「{s['name']}」· {e['name']}"; eid = f"{s['id']}.{e['id']}"
     else: body = '手上没有接得起来的故事。'; title = GLOBAL['unfinished']; eid = 'global.unfinished'
-    say(g, '\n' + '—' * 12 + f"\n—— 停在第 {lv} 关 ——\n守门的是：{GATE_NAME[k]}。\n门没有开。这一次到这里。\n\n" + body + '\n' + '—' * 12)
+    say(g, '\n' + '—' * 12 + f"\n—— 停在第 {lv} 关 ——\n守门的是：{GATE_NAME[k]}。\n" + ('门开着。过路费不够，你过不去。' if paid else '门没有开。') + "这一次到这里。\n\n" + body + '\n' + '—' * 12)
     pr['far'] = max(pr.get('far', 0), lv); pr['last'] = lv
     report(g, pr, eid, title)
 
