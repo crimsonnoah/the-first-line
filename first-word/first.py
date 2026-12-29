@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.2'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.3'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -795,6 +795,7 @@ def finale(g, r):
         rest = [x for x in STORIES if 0 < len(has(g, x)) < 3]
         if rest: say(g, '不到三块、接不起来的：' + '　'.join(outs(x) for x in rest))
         if held and len(lines) > 1: say(g, f'只讲得完一个。没讲的那些，会留在这里。\n收尾的时候说是哪一个，例如：收尾 {held[0]} 2　（不说，就是第一个）')
+        if not held and len(lines) > 1: say(g, '只讲得完一个。你手上没有标点，挑不了。')
     if held: say(g, '你手上还有：' + ' '.join(held) + '　挑一个，放在最后。')
     else: finish(g, '')
 
