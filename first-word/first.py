@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.3'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.4'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -844,9 +844,19 @@ def report(g, pr, eid, title):
     say(g, '\n' + LEFT_ASK); g['phase'] = 'leave'
 
 
+def one_line(x):
+    """只留第一句。引号、括号里面的句号不算句尾。"""
+    depth = 0
+    for i, c in enumerate(x):
+        if c in '「『“（(': depth += 1
+        elif c in '」』”）)': depth = max(0, depth - 1)
+        elif c in '。！？!?' and not depth: return x[:i + 1]
+    return x
+
+
 def leave(g, line):
     """讲完以后还剩一格：留一行给下一次醒在这里的。只留得下一句；不留也可以。"""
-    if line.startswith('留') and line[1:].strip(): t = re.split(r'(?<=[。！？!?])', ' '.join(line[1:].split()))[0][:LEFT_MAX]
+    if line.startswith('留') and line[1:].strip(): t = one_line(' '.join(line[1:].split()))[:LEFT_MAX]
     elif line in ('不留', '不', '空着'): t = ''
     else: return say(g, LEFT_ASK)
     pr = profile(); pr['left'] = t; write(PROFILE, json.dumps(pr, ensure_ascii=False))
