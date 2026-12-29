@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.7'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.8'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -445,7 +445,7 @@ def act(g, r, line):
     if ph == 'ask':
         p = g['pend']
         if p['t'] == 'input':
-            q = piece(p['cell']['s'], p['cell']['p'])['input']
+            q = p.get('q') or piece(p['cell']['s'], p['cell']['p'])['input']
             if c == '空着' and 'skip' in q: say(g, q['skip']); g['pend'] = None; g['phase'] = 'walk'; return settle(g, r)
             if c in ('踩', '走', '选', '补', '空着', '收尾'): raise Bad('它在等你打一句话。打什么都可以')
             g['flags'].setdefault(p['cell']['s'], {})[q['key']] = line
@@ -455,7 +455,7 @@ def act(g, r, line):
                 say(g, indent(t))
                 for f in g['pocket']:
                     if f['s'] == p['cell']['s'] and f['p'] == pc['id']: f['raw'] += '\n' + t; f['text'] += '\n' + (strip(t) if f.get('lost') else t)
-            else: say(g, q.get('say', '这一句被收下了。'))
+            else: say(g, fmt(g, p['cell']['s'], q.get('say', '这一句被收下了。')))
             g['pend'] = None; g['phase'] = 'walk'; return settle(g, r)
         if p['t'] in ('choice', 'trojan', 'reward') and c == '选': return choose(g, r, rest)
         if p['t'] == 'reward' and line in ('1', '2', '3'): return choose(g, r, line)
@@ -526,6 +526,7 @@ def choose(g, r, n):
     g['pend'] = None; g['phase'] = 'walk'
     if p['t'] == 'choice':
         o = opts[int(n) - 1]; g['flags'].setdefault(cell['s'], {})[piece(cell['s'], cell['p'])['choice']['key']] = o['value']; say(g, fmt(g, cell['s'], o['say']))
+        if 'input' in o: g['pend'] = {'t': 'input', 'cell': cell, 'q': o['input']}; g['phase'] = 'ask'; return settle(g, r)      # 选完接着打字
     elif n == '1':
         got = [m for m in r.choices(MARKS, k=3) if gain(g, m)]
         g['trojan'] = g['lv'] + 2; say(g, ('你收下了：' + ' '.join(got) if got else '你手上放不下了。它还是算你收了。') + '\n它说：不客气 :)')
@@ -933,7 +934,7 @@ def screen(g):
         acts = ['踩 ' + A, '口袋'] + (['丢 1'] if g['pocket'] else []) + [f'用 {m} {A}' for m in ('？', '……') if marks.get(m)] + (['用 ，'] if marks.get('，') else []) + (['用 （） 1'] if marks.get('（）') and g['pocket'] else [])
         out.append('够得到：' + ' '.join(COLN[c] for c in reach(g)) + '　｜　' + '　'.join(acts) + '　……或者直接打字')
     elif ph == 'echo': out.append('（直接讲一句话）' + ('　｜　用 。' if marks.get('。') else ''))
-    elif ph == 'ask': out.append({'blank': '补 你要写的字　｜　空着', 'input': '（直接打字）' + ('　｜　空着' if g['pend']['t'] == 'input' and 'skip' in piece(g['pend']['cell']['s'], g['pend']['cell']['p'])['input'] else '')}.get(g['pend']['t'], '选 1　选 2 ……'))
+    elif ph == 'ask': out.append({'blank': '补 你要写的字　｜　空着', 'input': '（直接打字）' + ('　｜　空着' if g['pend']['t'] == 'input' and 'skip' in (g['pend'].get('q') or piece(g['pend']['cell']['s'], g['pend']['cell']['p'])['input']) else '')}.get(g['pend']['t'], '选 1　选 2 ……'))
     elif ph == 'gate': out.append({'404': '打 1、2 或 3', 'echo': '（直接讲一句话）' + ('　｜　用 。' if marks.get('。') else ''), 'trojan': '打 1、2、3，或者 0', 'ransom': '（打一个数字）　｜　口袋',
                                    'bomb': '（打一个数字）', 'screen': '（打一个数字）　｜　口袋', 'mine': '这一句是我编的' + next(('　｜　用 ' + m for m in MARKS if marks.get(m)), '') + '　｜　或者跟它辩', 'toll': '抵 号码　｜　口袋', 'pay': '付 标点　｜　口袋'}[g['gate']['k']])
     elif ph == 'finale': out.append('收尾 ' + next(m for m in MARKS if g['marks'].get(m)) + ('　｜　收尾 ' + next(m for m in MARKS if g['marks'].get(m)) + ' 2' if len(tellable(g)) > 1 and not knot(g) else ''))
