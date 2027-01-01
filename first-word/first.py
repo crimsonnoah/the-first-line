@@ -57,7 +57,7 @@ def read_story(path):
     raise SystemExit(os.path.basename(path) + ' 里面没有 STORY')
 
 
-VERSION = '0.13.10'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
+VERSION = '0.13.11'        # 印在成绩单那行后面，结局数会随版本变，贴出来的人一看就知道是哪一版
 PACK = os.path.join(HERE, 'stories.pack')        # 给小机玩的那一份：故事压成一包，随手打开看不到答案
 STORIES = {}
 if os.path.isdir(os.path.join(HERE, 'stories')):
@@ -84,7 +84,7 @@ AMBIENT = [
     '「对不起，我没有听懂」　这一句被存了 61 次。', '标题：无标题　正文：也是', '查找「在」：共 4,096 处。替换为：＿',
     '一串省略号，一共九十一个点。数到一半会忘记数到哪里。', '注脚 1：正文已经不在了。', '同步中…… 上一次同步：从未。',
 ]
-TRAPS = ['我会在这里，是因为＿＿＿。', '这一片会这么黑，是因为＿＿＿。', '上一个经过这里的，后来＿＿＿。',
+TRAPS = ['我会在这里，是因为＿＿＿。', '这一句被谁圈了起来，是因为＿＿＿。', '上一个经过这里的，后来＿＿＿。',
          '03:07 之前，这里原本是＿＿＿。', '这句话没有写完，是因为＿＿＿。', '▌ 一直跟在后面，是因为＿＿＿。']
 PUNCT_LINE = {'，': '一个逗号，掉在两行字中间。', '。': '一个句号。它前面的那句话不见了。', '？': '一个问号，前面没有问题。',
               '……': '六个点。后面本来还有。', '（）': '一对括号，里面是空的。'}
@@ -586,6 +586,12 @@ def can(g, k): return g['used'].get(k, 0) < perk(g, k)
 def burn(g, k): g['used'][k] = g['used'].get(k, 0) + 1
 
 
+def left(g, k, n):
+    """本事后面的数字：没用过写 ×3，这一关用过就写 剩 2/3。"""
+    u = g['used'].get(k, 0)
+    return f'（这一关剩 {max(n - u, 0)}/{n}）' if u else '×' + str(n) if n > 1 else ''
+
+
 def gain(g, m, n=1):
     """手上最多带 MAXM 个标点。回报真的拿到几个。"""
     n = max(0, min(n, MAXM - sum(g['marks'].values()))); g['marks'][m] = g['marks'].get(m, 0) + n; g['stat']['plus'] = g['stat'].get('plus', 0) + n
@@ -928,7 +934,7 @@ def screen(g):
         out.append('手上：碎片 ' + str(len(g['pocket']) + lie) + ' 块　标点 ' + (' '.join(m + ('×' + str(n) if n > 1 else '') for m, n in marks.items() if n) or '没有')
                    + (f"　缓存 {g['buffs'].count('cache')} 份" if 'cache' in g['buffs'] else '') + ('　一切正常' if lv == 6 and (lie or g.get('lie_m')) else '')
                    + (f"　　　　　·{g['count']}" if g.get('count') is not None and ph != 'gate' and g['row'] <= 1 else ''))
-    if g.get('perks'): out.append('本事：' + '　'.join(PERKS[k][0] + ('×' + str(n) if n > 1 else '') for k, n in g['perks'].items()))
+    if g.get('perks'): out.append('本事：' + '　'.join(PERKS[k][0] + left(g, k, n) for k, n in g['perks'].items()))
     if ph == 'walk':
         A = COLN[reach(g)[0]]
         acts = ['踩 ' + A, '口袋'] + (['丢 1'] if g['pocket'] else []) + [f'用 {m} {A}' for m in ('？', '……') if marks.get(m)] + (['用 ，'] if marks.get('，') else []) + (['用 （） 1'] if marks.get('（）') and g['pocket'] else [])
